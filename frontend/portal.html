@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal | LEER TECH</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="portal.css">
+    <script src="portal.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="HTML.html">LEER<span>TECH</span></a>
+            <div class="portal-nav">
+                <a href="HTML.html">Back to website</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="portal-shell">
+        <section class="portal-heading">
+            <p class="subtitle">LEER TECH CLIENT PORTAL</p>
+            <h1>Your projects, <span>in progress.</span></h1>
+            <p>Submit a service request and return here to check its status and updates.</p>
+        </section>
+
+        <section id="auth-panel" class="portal-panel">
+            <div class="auth-switch" aria-label="Account options">
+                <button id="show-login" class="active" type="button">Log in</button>
+                <button id="show-register" type="button">Create account</button>
+            </div>
+            <p id="auth-feedback" class="feedback" role="status" aria-live="polite"></p>
+            <form id="login-form" class="portal-form">
+                <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                <button class="primary-btn" type="submit">Log in</button>
+            </form>
+            <form id="register-form" class="portal-form" hidden>
+                <label>Full name<input name="fullName" type="text" autocomplete="name" required maxlength="100"></label>
+                <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+                <button class="primary-btn" type="submit">Create account</button>
+            </form>
+        </section>
+
+        <div id="client-portal" hidden>
+            <div class="portal-toolbar">
+                <p id="welcome-message"></p>
+                <button id="logout-button" class="secondary-btn" type="button">Log out</button>
+            </div>
+
+            <section class="portal-panel">
+                <h2>Request a service</h2>
+                <p class="muted">Share a few details about what you need. You can attach up to five files (10 MB each).</p>
+                <p id="request-feedback" class="feedback" role="status" aria-live="polite"></p>
+                <form id="request-form" class="portal-form">
+                    <label>Project category
+                        <select name="category" required>
+                            <option value="">Choose a category</option>
+                            <option>Web App</option>
+                            <option>Mobile App</option>
+                            <option>UI/UX</option>
+                            <option>Maintenance</option>
+                        </select>
+                    </label>
+                    <label>Estimated budget
+                        <select name="estimatedBudget" required>
+                            <option value="">Choose a budget range</option>
+                            <option>Under 500</option>
+                            <option>500 - 1,000</option>
+                            <option>1,000 - 5,000</option>
+                            <option>5,000 - 10,000</option>
+                            <option>Over 10,000</option>
+                            <option>To be discussed</option>
+                        </select>
+                    </label>
+                    <label>Preferred timeline
+                        <input name="timeline" type="text" required maxlength="100" placeholder="For example, 6-8 weeks">
+                    </label>
+                    <label>Project details
+                        <textarea name="details" required maxlength="5000" rows="6" placeholder="What are you looking to build?"></textarea>
+                    </label>
+                    <label>Attachments (optional)
+                        <input name="attachments" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.txt,.doc,.docx">
+                    </label>
+                    <button class="primary-btn" type="submit">Submit request</button>
+                </form>
+            </section>
+
+            <section class="request-section">
+                <div class="section-title">
+                    <div><p class="subtitle">YOUR WORK</p><h2>My requests</h2></div>
+                    <button id="refresh-requests" class="secondary-btn" type="button">Refresh</button>
+                </div>
+                <p id="requests-feedback" class="feedback" role="status"></p>
+                <div id="requests-list" class="request-list"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

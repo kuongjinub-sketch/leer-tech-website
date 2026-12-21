@@ -1,0 +1,11 @@
+# Environment secrets
+.env
+
+# Installed packages
+node_modules/
+
+# Debug logs
+*.log
+
+# Private client uploads
+/uploads/

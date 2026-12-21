@@ -1,0 +1,1594 @@
+
+/* =================================
+   LEER TECH - MAIN STYLESHEET
+================================= */
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08111f;
+    color: white;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+header {
+    background: #0d1b2a;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #164866;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #00d4ff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+}
+
+.nav-btn {
+    background: #00d4ff;
+    color: #08111f;
+    padding: 11px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   HOME / HERO SECTION
+================================= */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 90px 8%;
+    background: linear-gradient(
+        120deg,
+        #08111f,
+        #102b45
+    );
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 750px;
+}
+
+.subtitle {
+    color: #00d4ff;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #00d4ff;
+}
+
+.hero-content > p:not(.subtitle) {
+    color: #c4d0dc;
+    margin-bottom: 30px;
+    font-size: 17px;
+    max-width: 650px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.primary-btn {
+    background: #00d4ff;
+    color: #08111f;
+}
+
+.secondary-btn {
+    border: 1px solid #00d4ff;
+    color: white;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* =================================
+   ABOUT SECTION
+================================= */
+
+.about {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.about h2 span {
+    color: #00d4ff;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #c4d0dc;
+    font-size: 17px;
+}
+
+/* =================================
+   SERVICES SECTION
+================================= */
+
+
+.services {
+    padding: 60px 8%;
+    background: #0d1b2a;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 42px;
+    margin-bottom: 50px;
+}
+
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+
+@media (max-width: 900px) {
+    .service-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+.service-card {
+    background: linear-gradient(
+        145deg,
+        #112b42,
+        #0d1b2a
+    );
+    padding: 40px 25px;
+    border: 1px solid #164866;
+    border-radius: 18px;
+    transition: 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #00d4ff;
+    box-shadow: 0 12px 30px rgba(0, 212, 255, 0.15);
+}
+
+.service-card h4 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.service-card p {
+    color: #c4d0dc;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   PROJECTS SECTION
+================================= */
+
+/* CONTACT INFORMATION */
+
+.contact-info {
+    background: #112b42;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #164866;
+    text-align: left;
+}
+
+.contact-info h3 {
+    color: #00d4ff;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.contact-info h4 {
+    color: #00d4ff;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.contact-info a {
+    color: #cbd5e1;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-info a:hover {
+    color: #00d4ff;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    background: #112b42;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #164866;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    background: #08111f;
+    border: 1px solid #164866;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #00d4ff;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 16px;
+    background: #00d4ff;
+    color: #08111f;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #050b13;
+    color: #aab7c4;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+
+    .service-container,
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 70px 6%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-content > p:not(.subtitle) {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .about,
+    .services,
+    .projects,
+    .contact {
+        padding: 65px 6%;
+    }
+
+    .about h2,
+    .services h2,
+    .projects h2,
+    .contact h2 {
+        font-size: 32px;
+    }
+
+    .service-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .contact h2,
+    .contact-intro {
+        grid-column: 1;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 25px;
+    }
+
+}
+
+/* =================================
+   LEER TECH MOBILE MENU
+================================= */
+
+/* Hide hamburger button on desktop */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: #00d4ff;
+    border: 1px solid #00d4ff;
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* MOBILE NAVIGATION */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 18px;
+        padding: 20px 0;
+        align-items: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-btn {
+        margin: 0 auto;
+    }
+
+}
+
+/* =================================
+   LEER TECH ANIMATIONS
+================================= */
+
+/* Smooth appearance */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero animation */
+.hero-content {
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Card hover improvements */
+.service-card,
+.project-card {
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+/* Button animation */
+.primary-btn,
+.secondary-btn,
+.nav-btn {
+    transition: all 0.3s ease;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =================================
+   SCROLL REVEAL ANIMATIONS
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =================================
+   LEER TECH PROFESSIONAL FOOTER
+================================= */
+
+.main-footer {
+    background: #050b13;
+    padding: 65px 8% 20px;
+    border-top: 1px solid #164866;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-box h3 {
+    color: #00d4ff;
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.footer-logo {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.footer-logo span {
+    color: #00d4ff;
+}
+
+.footer-box p {
+    color: #aab7c4;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    color: #aab7c4;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.footer-box ul li a,
+.footer-box p a {
+    color: #aab7c4;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-box ul li a:hover,
+.footer-box p a:hover {
+    color: #00d4ff;
+    padding-left: 5px;
+}
+
+.footer-contact-btn {
+    display: inline-block;
+    background: #00d4ff;
+    color: #08111f !important;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 8px;
+    transition: 0.3s ease;
+}
+
+.footer-contact-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #164866;
+    text-align: center;
+    padding-top: 22px;
+    margin-top: 45px;
+}
+
+.footer-bottom p {
+    color: #8292a3;
+    font-size: 14px;
+}
+
+/* FOOTER TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .main-footer {
+        padding: 50px 6% 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+/* BACK TO TOP BUTTON */
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #00d4ff;
+    color: #08111f;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(0, 212, 255, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .3s ease, visibility .3s ease, transform .3s ease;
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+/* DARK / LIGHT MODE BUTTON */
+.theme-toggle {
+    background: transparent;
+    color: #00d4ff;
+    border: 1px solid #00d4ff;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: #00d4ff;
+    color: #08111f;
+    transform: rotate(20deg);
+}
+/* LIGHT MODE */
+body.light-mode {
+    background: #f4f7fb;
+    color: #172033;
+}
+
+body.light-mode header {
+    background: #ffffff;
+}
+
+body.light-mode section {
+    background: #f4f7fb;
+}
+
+body.light-mode .about,
+body.light-mode .services,
+body.light-mode .projects,
+body.light-mode .contact {
+    background: #ffffff;
+}
+
+body.light-mode .service-card,
+body.light-mode .project-card,
+body.light-mode .contact-form,
+body.light-mode .contact-info {
+    background: #eaf0f7;
+    color: #172033;
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode p {
+    color: #172033;
+}
+
+body.light-mode .nav-links a {
+    color: #172033;
+}
+
+body.light-mode .main-footer {
+    background: #e5ebf3;
+}
+
+body.light-mode .footer-box p,
+body.light-mode .footer-box ul li,
+body.light-mode .footer-box ul li a,
+body.light-mode .footer-box p a {
+    color: #334155;
+}
+/* IMPROVE HERO LIGHT MODE READABILITY */
+
+body.light-mode .hero-content > p:not(.subtitle) {
+    color: #475569;
+}
+
+body.light-mode .hero-content .secondary-btn {
+    color: #08111f;
+    border-color: #00d4ff;
+}
+
+body.light-mode .hero-content .secondary-btn:hover {
+    background: #00d4ff;
+    color: #08111f;
+}
+.nav-links.active {
+    background: #101d30;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+@keyframes menuDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 600px) {
+    footer {
+        text-align: center;
+        padding: 35px 15px;
+    }
+
+    footer .footer-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    footer .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+.service-icon {
+    font-size: 40px;
+    color: #00d4ff;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+}
+
+/* PROJECTS SECTION */
+
+.projects {
+    background: #08111f;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.projects h3 {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.projects-intro {
+    color: #cbd5e1;
+    font-size: 17px;
+    margin-bottom: 45px;
+    line-height: 1.7;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #112b42;
+    padding: 30px;
+    border: 1px solid #164866;
+    border-radius: 15px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: #00d4ff;
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.12);
+}
+
+.project-card h4 {
+    color: #00d4ff;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.project-tech {
+    display: inline-block;
+    color: #00d4ff;
+    background: #0b2032;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* PROJECTS RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .projects {
+        padding: 60px 5%;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projects h3 {
+        font-size: 28px;
+    }
+}
+
+/* ==============================
+   PROFESSIONAL FOOTER
+================================ */
+
+footer {
+    background: #07101d;
+    color: #cbd5e1;
+    padding: 60px 8% 20px;
+    border-top: 1px solid #164866;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-box h4 {
+    color: #00d4ff;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-box p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.footer-box a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-box a:hover {
+    color: #00d4ff;
+}
+
+.footer-contact-btn {
+    display: inline-block;
+    background: #00d4ff;
+    color: #08111f !important;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.footer-contact-btn:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #164866;
+    text-align: center;
+    padding-top: 22px;
+    margin-top: 45px;
+}
+
+.footer-bottom p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* RESPONSIVE FOOTER */
+
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    footer {
+        padding: 45px 6% 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+/* FOOTER ADDITIONAL STYLING */
+
+.main-footer {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-logo {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.footer-logo span {
+    color: #00d4ff;
+}
+
+.footer-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-box ul li {
+    margin-bottom: 13px;
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+.footer-box ul li a {
+    display: inline-block;
+}
+
+.footer-box a:hover {
+    color: #00d4ff;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-contact-btn {
+    transition: all 0.3s ease;
+}
+
+/* =================================
+   PROFESSIONAL CONTACT SECTION
+================================= */
+
+.contact {
+    background: #08111f;
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px 50px;
+    align-items: stretch;
+}
+
+/* CONTACT HEADING */
+
+.contact h3 {
+    grid-column: 1 / -1;
+    color: #ffffff;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: -20px;
+}
+
+.contact-intro {
+    grid-column: 1 / -1;
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info {
+    background: #112b42;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #164866;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.contact-info h4 {
+    color: #00d4ff;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.contact-info h5 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.contact-info a {
+    color: #00d4ff;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+    background: #112b42;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #164866;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    box-sizing: border-box;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    background: #08111f;
+    color: #ffffff;
+    border: 1px solid #24506b;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.15);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* MESSAGE FIELD */
+
+.contact-form textarea {
+    grid-column: 1 / -1;
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* SEND MESSAGE BUTTON */
+
+.contact-form button {
+    grid-column: 1 / -1;
+    background: #00d4ff;
+    color: #08111f;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* RESPONSIVE CONTACT SECTION */
+
+@media (max-width: 768px) {
+
+    .contact {
+        grid-template-columns: 1fr;
+        padding: 65px 5%;
+        gap: 25px;
+    }
+
+    .contact h3,
+    .contact-intro {
+        grid-column: 1;
+    }
+
+    .contact h3 {
+        font-size: 29px;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .contact-form textarea,
+    .contact-form button {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .contact-info {
+        padding: 25px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+}
+
+/* BACK TO TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background: #00d4ff;
+    color: #08111f;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: #ffffff;
+    transform: translateY(-5px);
+}
+
+/* =====================================
+   LEER TECH - PREMIUM FOOTER
+===================================== */
+
+
+/* =================================
+   LEER TECH - FINAL FOOTER LAYOUT
+================================= */
+
+.main-footer {
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 70px 6% 25px;
+    background: #07101d;
+    border-top: 1px solid #164866;
+    box-sizing: border-box;
+}
+
+.footer-container {
+    display: grid;
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+
+    grid-template-columns: 1.5fr 1fr 1.3fr 1.3fr;
+    gap: 40px;
+
+    align-items: start;
+}
+
+.footer-box {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.footer-logo {
+    font-size: 32px;
+    color: #ffffff;
+    white-space: nowrap;
+    margin: 0 0 18px;
+}
+
+.footer-logo span {
+    color: #00d4ff;
+}
+
+.footer-box h4 {
+    color: #00d4ff;
+    font-size: 21px;
+    margin: 0 0 25px;
+    white-space: nowrap;
+}
+
+.footer-box p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+}
+
+.footer-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-box ul li {
+    margin-bottom: 15px;
+    font-size: 15px;
+    color: #cbd5e1;
+}
+
+.footer-box ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-box ul li a:hover {
+    color: #00d4ff;
+}
+
+.footer-contact-btn {
+    display: inline-block;
+    padding: 13px 22px;
+    background: #00d4ff;
+    color: #08111f !important;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-contact-btn:hover {
+    background: #ffffff;
+}
+
+.footer-bottom {
+    max-width: 1350px;
+    margin: 50px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid #164866;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .main-footer {
+        padding: 45px 7% 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-box h4 {
+        white-space: normal;
+    }
+}
+
+/* =====================================
+   LEER TECH - PROFESSIONAL FOOTER
+===================================== */
+
+
+.lt-footer * {
+    box-sizing: border-box;
+}
+
+
+.lt-footer-logo {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+    white-space: nowrap;
+}
+
+
+.lt-footer-container {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 0.9fr)
+        minmax(0, 1.2fr)
+        minmax(0, 1.2fr);
+
+    gap: 45px;
+    align-items: start;
+}
+
+.lt-footer-column {
+    min-width: 0;
+}
+
+.lt-footer-logo {
+    color: #ffffff;
+    font-size: 34px;.lt-footer
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 0 20px;
+    white-space: nowrap;
+}
+
+.lt-footer-logo span {
+    color: #00d4ff;
+}
+
+.lt-footer-column h4 {
+    color: #00d4ff;
+    font-size: 21px;
+    margin: 5px 0 25px;
+    white-space: nowrap;
+}
+
+.lt-footer-column p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0 0 16px;
+    overflow-wrap: anywhere;
+}
+
+.lt-footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lt-footer-column ul li {
+    margin-bottom: 17px;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.lt-footer-column a:not(.lt-footer-button) {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.lt-footer-column a:not(.lt-footer-button):hover {
+    color: #00d4ff;
+    padding-left: 4px;
+}
+
+.lt-footer-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 14px 24px;
+    background: #00d4ff;
+    color: #08111f;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.lt-footer-button:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+.lt-footer-bottom {
+    max-width: 1350px;
+    margin: 55px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid #164866;
+    text-align: center;
+}
+
+.lt-footer-bottom p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .lt-footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .lt-footer {
+        padding: 50px 7% 25px;
+    }
+
+    .lt-footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .lt-footer-column h4 {
+        white-space: normal;
+    }
+
+    .lt-footer-bottom {
+        margin-top: 35px;
+    }
+}

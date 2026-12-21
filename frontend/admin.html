@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console | LEER TECH</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+    <!-- =====================================================================
+         1. ADMIN LOGIN PANEL
+         ===================================================================== -->
+    <div id="admin-login-panel" class="admin-auth-container">
+        <div class="auth-brand">
+            <a class="logo" href="HTML.html">LEER<span>TECH</span></a>
+            <span class="admin-badge">Admin Console</span>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h2>Administrator Sign In</h2>
+                <p>Enter your verified credentials to access the console</p>
+            </div>
+
+            <p id="admin-feedback" class="feedback" role="status" aria-live="polite"></p>
+
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="login-email">Administrator Email</label>
+                    <input id="login-email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••••••">
+                </div>
+                <button class="nav-btn primary-btn" type="submit">Sign In to Console</button>
+            </form>
+
+            <div class="auth-card-footer">
+                <a href="HTML.html">← Back to LEER TECH Website</a> &nbsp;•&nbsp; 
+                <a href="portal.html">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. CHANGE TEMPORARY PASSWORD PANEL
+         ===================================================================== -->
+    <div id="admin-password-panel" class="admin-auth-container" hidden>
+        <div class="auth-brand">
+            <a class="logo" href="HTML.html">LEER<span>TECH</span></a>
+            <span class="admin-badge">Security Setup</span>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h2>Set Permanent Password</h2>
+                <p>You must change your temporary password before opening the dashboard.</p>
+            </div>
+
+            <p id="password-feedback" class="feedback" role="status" aria-live="polite"></p>
+
+            <form id="admin-password-form">
+                <div class="form-group">
+                    <label for="temp-current-password">Temporary Password</label>
+                    <input id="temp-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="temp-new-password">New Password (min. 8 characters)</label>
+                    <input id="temp-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                </div>
+                <div class="form-group">
+                    <label for="temp-confirm-password">Confirm New Password</label>
+                    <input id="temp-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+                </div>
+                <button class="nav-btn primary-btn" type="submit">Update Password & Continue</button>
+            </form>
+
+            <div class="auth-card-footer">
+                <a href="#" id="cancel-password-change">Cancel & Log Out</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         3. AUTHENTICATED DASHBOARD APP LAYOUT
+         ===================================================================== -->
+    <div id="admin-dashboard" class="admin-app" hidden>
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <a class="sidebar-brand" href="HTML.html">
+                    <span class="logo">LEER<span>TECH</span></span>
+                    <span class="sidebar-badge">Console</span>
+                </a>
+                <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sidebar">✕</button>
+            </div>
+
+            <div class="sidebar-content">
+                <div>
+                    <p class="nav-section-title">Navigation</p>
+                    <ul class="sidebar-nav-list">
+                        <li>
+                            <button class="sidebar-nav-btn active" data-view="overview" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                                <span>Overview</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-nav-btn" data-view="requests" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <span>Service Requests</span>
+                                <span class="nav-counter" id="sidebar-request-count">0</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="nav-section-title">System & Tools</p>
+                    <ul class="sidebar-nav-list">
+                        <li>
+                            <button class="sidebar-nav-btn" data-view="settings" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                <span>Settings & Security</span>
+                            </button>
+                        </li>
+                        <li>
+                            <a class="sidebar-nav-btn" href="portal.html" target="_blank">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                <span>Client Portal</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-nav-btn" href="HTML.html">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                </svg>
+                                <span>Public Website</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-profile-snippet">
+                    <div class="user-avatar" id="sidebar-user-avatar">AD</div>
+                    <div class="user-meta">
+                        <div class="user-meta-name" id="sidebar-user-name">Administrator</div>
+                        <div class="user-meta-role">Admin Access</div>
+                    </div>
+                </div>
+                <button class="logout-icon-btn" id="sidebar-logout-btn" title="Sign out" aria-label="Sign out">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WRAPPER -->
+        <div class="admin-main-wrapper">
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+                    <div class="topbar-breadcrumb">
+                        <span>Console</span>
+                        <span>/</span>
+                        <span class="current-view" id="topbar-current-view">Overview</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="system-status-indicator" id="system-status-badge">
+                        <span class="status-dot"></span>
+                        <span id="system-status-text">API Online</span>
+                    </div>
+                    <button class="btn-details" id="refresh-dashboard-btn" title="Refresh Data" type="button">
+                        ↻ Refresh
+                    </button>
+                    <button class="btn-details" id="export-csv-btn" title="Export Requests to CSV" type="button">
+                        📥 Export CSV
+                    </button>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="admin-view-container">
+
+                <!-- -------------------------------------------------------------
+                     VIEW 1: OVERVIEW & ANALYTICS
+                     ------------------------------------------------------------- -->
+                <section id="view-overview" class="view-section active">
+                    <div class="view-header">
+                        <div class="view-header-titles">
+                            <h1>Executive Overview</h1>
+                            <p>Real-time metrics, project pipelines, and service request statistics</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI METRIC CARDS -->
+                    <div class="metrics-grid">
+                        <div class="metric-card card-total" id="metric-card-total" title="View all requests">
+                            <div class="metric-info">
+                                <h3>Total Requests</h3>
+                                <div class="metric-value" id="kpi-total-requests">0</div>
+                                <div class="metric-sub">Submitted inquiries</div>
+                            </div>
+                            <div class="metric-icon-wrap">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="metric-card card-pending" id="metric-card-pending" title="Filter pending requests">
+                            <div class="metric-info">
+                                <h3>Pending Review</h3>
+                                <div class="metric-value" id="kpi-pending-requests">0</div>
+                                <div class="metric-sub">Awaiting admin assessment</div>
+                            </div>
+                            <div class="metric-icon-wrap">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="metric-card card-inprogress" id="metric-card-inprogress" title="Filter in-progress projects">
+                            <div class="metric-info">
+                                <h3>In Progress</h3>
+                                <div class="metric-value" id="kpi-inprogress-requests">0</div>
+                                <div class="metric-sub">Active projects</div>
+                            </div>
+                            <div class="metric-icon-wrap">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <polyline points="1 20 1 14 7 14"></polyline>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="metric-card card-completed" id="metric-card-completed" title="Filter completed projects">
+                            <div class="metric-info">
+                                <h3>Completed</h3>
+                                <div class="metric-value" id="kpi-completed-requests">0</div>
+                                <div class="metric-sub">Successfully delivered</div>
+                            </div>
+                            <div class="metric-icon-wrap">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="metric-card card-revenue">
+                            <div class="metric-info">
+                                <h3>Pipeline Value</h3>
+                                <div class="metric-value" id="kpi-pipeline-value">$0.00</div>
+                                <div class="metric-sub">Estimated quoted costs</div>
+                            </div>
+                            <div class="metric-icon-wrap">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECONDARY OVERVIEW GRIDS -->
+                    <div class="overview-grid">
+                        <div class="dashboard-panel">
+                            <div class="panel-header">
+                                <h2>Recent Submissions</h2>
+                                <button class="btn-details" id="overview-view-all-btn" type="button">View All →</button>
+                            </div>
+                            <div id="overview-recent-list">
+                                <p class="muted">Loading recent requests...</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-panel">
+                            <div class="panel-header">
+                                <h2>Category Distribution</h2>
+                            </div>
+                            <div class="category-breakdown-list" id="overview-category-list">
+                                <p class="muted">Loading categories...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- -------------------------------------------------------------
+                     VIEW 2: SERVICE REQUESTS MANAGEMENT (FULL DETAILS)
+                     ------------------------------------------------------------- -->
+                <section id="view-requests" class="view-section">
+                    <div class="view-header">
+                        <div class="view-header-titles">
+                            <h1>Service Request Management</h1>
+                            <p>Detailed view of client requests, status auditing, cost estimation, and invoice tracking</p>
+                        </div>
+                    </div>
+
+                    <!-- TABLE TOOLBAR -->
+                    <div class="table-toolbar">
+                        <div class="search-filter-box">
+                            <div class="search-input-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="requests-search-input" placeholder="Search by client, email, category, or keyword...">
+                            </div>
+
+                            <div class="filter-select-group">
+                                <select class="table-filter-select" id="filter-status-select" aria-label="Filter by Status">
+                                    <option value="All">All Statuses</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Declined">Declined</option>
+                                </select>
+
+                                <select class="table-filter-select" id="filter-invoice-select" aria-label="Filter by Invoice Status">
+                                    <option value="All">All Invoices</option>
+                                    <option value="Not issued">Not issued</option>
+                                    <option value="Estimate sent">Estimate sent</option>
+                                    <option value="Invoice sent">Invoice sent</option>
+                                    <option value="Paid">Paid</option>
+                                </select>
+
+                                <select class="table-filter-select" id="sort-requests-select" aria-label="Sort requests">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="cost-desc">Cost: High to Low</option>
+                                    <option value="cost-asc">Cost: Low to High</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-stats-bar" id="table-stats-counter">
+                            Showing 0 of 0 requests
+                        </div>
+                    </div>
+
+                    <!-- DETAILED DATA TABLE -->
+                    <div class="admin-table-container">
+                        <table class="admin-table-detailed">
+                            <thead>
+                                <tr>
+                                    <th>Client Info</th>
+                                    <th>Project Scope & Timeline</th>
+                                    <th>Status & Audit</th>
+                                    <th>Cost & Invoicing</th>
+                                    <th>Attachments & Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-requests-table-body">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                        Loading service requests...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- -------------------------------------------------------------
+                     VIEW 3: SETTINGS & SYSTEM CONFIGURATION
+                     ------------------------------------------------------------- -->
+                <section id="view-settings" class="view-section">
+                    <div class="view-header">
+                        <div class="view-header-titles">
+                            <h1>Settings & Security</h1>
+                            <p>Manage administrator credentials, inspect backend diagnostics, and customize console preferences</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- SETTING CARD 1: PROFILE INFO -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <h3>Administrator Profile</h3>
+                            </div>
+
+                            <div class="profile-detail-list">
+                                <div class="profile-detail-row">
+                                    <span class="profile-label">Full Name</span>
+                                    <span class="profile-value" id="settings-profile-name">—</span>
+                                </div>
+                                <div class="profile-detail-row">
+                                    <span class="profile-label">Email Address</span>
+                                    <span class="profile-value" id="settings-profile-email">—</span>
+                                </div>
+                                <div class="profile-detail-row">
+                                    <span class="profile-label">Access Level</span>
+                                    <span class="profile-value" style="color: var(--accent-cyan); font-weight: 700;">Full Administrator</span>
+                                </div>
+                                <div class="profile-detail-row">
+                                    <span class="profile-label">Account ID</span>
+                                    <span class="profile-value" id="settings-profile-id" style="font-family: monospace; font-size: 11px;">—</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SETTING CARD 2: PASSWORD CHANGE -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                </div>
+                                <h3>Update Password</h3>
+                            </div>
+
+                            <form id="settings-password-form">
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label for="settings-current-pass">Current Password</label>
+                                    <input id="settings-current-pass" name="currentPassword" type="password" autocomplete="current-password" required style="width: 100%; padding: 10px; background: #060e19; border: 1px solid var(--border-color); border-radius: 6px; color: white;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label for="settings-new-pass">New Password</label>
+                                    <input id="settings-new-pass" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required style="width: 100%; padding: 10px; background: #060e19; border: 1px solid var(--border-color); border-radius: 6px; color: white;">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 16px;">
+                                    <label for="settings-confirm-pass">Confirm New Password</label>
+                                    <input id="settings-confirm-pass" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required style="width: 100%; padding: 10px; background: #060e19; border: 1px solid var(--border-color); border-radius: 6px; color: white;">
+                                </div>
+                                <button class="btn-save-inline" type="submit" style="width: 100%; padding: 10px;">Update Password</button>
+                            </form>
+                        </div>
+
+                        <!-- SETTING CARD 3: SYSTEM DIAGNOSTICS -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                    </svg>
+                                </div>
+                                <h3>Backend Diagnostics</h3>
+                            </div>
+
+                            <div class="diagnostics-list">
+                                <div class="diagnostics-row">
+                                    <span>API Health Endpoint</span>
+                                    <span class="val" id="diag-endpoint">/api/health</span>
+                                </div>
+                                <div class="diagnostics-row">
+                                    <span>Server Status</span>
+                                    <span class="val" id="diag-status" style="color: var(--accent-green);">Checking...</span>
+                                </div>
+                                <div class="diagnostics-row">
+                                    <span>API Round-trip Latency</span>
+                                    <span class="val" id="diag-latency">—</span>
+                                </div>
+                                <div class="diagnostics-row">
+                                    <span>Active Server Port</span>
+                                    <span class="val">3000 (Express 5)</span>
+                                </div>
+                            </div>
+                            <button class="btn-details" id="btn-run-diagnostics" type="button" style="width: 100%; margin-top: 16px; padding: 10px;">
+                                ⚡ Ping API Diagnostic
+                            </button>
+                        </div>
+
+                        <!-- SETTING CARD 4: DASHBOARD PREFERENCES -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <div class="settings-card-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <path d="M12 6v6l4 2"></path>
+                                    </svg>
+                                </div>
+                                <h3>Dashboard Automation</h3>
+                            </div>
+
+                            <div class="diagnostics-list">
+                                <div class="diagnostics-row">
+                                    <span>Auto-Refresh Data</span>
+                                    <select id="pref-auto-refresh" class="table-filter-select" style="padding: 4px 8px;">
+                                        <option value="0">Disabled (Manual only)</option>
+                                        <option value="30">Every 30 seconds</option>
+                                        <option value="60" selected>Every 60 seconds</option>
+                                        <option value="120">Every 2 minutes</option>
+                                    </select>
+                                </div>
+                                <div class="diagnostics-row">
+                                    <span>Next Auto-Refresh In</span>
+                                    <span class="val" id="auto-refresh-timer-badge">60s</span>
+                                </div>
+                                <div class="diagnostics-row">
+                                    <span>Default Startup View</span>
+                                    <select id="pref-default-view" class="table-filter-select" style="padding: 4px 8px;">
+                                        <option value="overview">Executive Overview</option>
+                                        <option value="requests">Service Requests</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         4. FULL DETAILS MODAL & STATUS AUDIT LOG
+         ===================================================================== -->
+    <div id="request-details-modal" class="modal-overlay" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                    <span>Request Details</span>
+                </h2>
+                <button class="modal-close-btn" id="modal-close-btn" aria-label="Close dialog">✕</button>
+            </div>
+
+            <div class="modal-body" id="modal-content-body">
+                <!-- Dynamically populated by admin.js -->
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-details" id="modal-dismiss-btn" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         5. FLOATING TOAST NOTIFICATIONS
+         ===================================================================== -->
+    <div class="toast-container" id="toast-container"></div>
+
+</body>
+</html>
